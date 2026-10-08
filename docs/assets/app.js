@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const rarityLevel = (rarity) => {
         const normalized = String(rarity || "").toLowerCase();
-        if (["special", "secret", "hyper", "shiny", "illustration"].some((term) => normalized.includes(term))) return 5;
+        if (["special", "secret", "hyper", "shiny", "illustration", "futuristic", "rgb"].some((term) => normalized.includes(term))) return 5;
         if (["ultra", "rainbow", "gold"].some((term) => normalized.includes(term))) return 4;
         if (normalized.includes("double rare") || normalized.includes("dupla rara")) return 3;
         if (["rare", "rara", "holo"].some((term) => normalized.includes(term))) return 2;
@@ -81,6 +81,9 @@ document.addEventListener("DOMContentLoaded", () => {
             "special illustration rare": 90,
             "hyper rare": 120,
             "rare secret": 120,
+            "pikachu rare": 2.5,
+            "futuristic rare": 120,
+            "rgb rare": 120,
         };
         return values[String(rarity || "").toLowerCase()] ?? 1;
     };
@@ -115,6 +118,9 @@ document.addEventListener("DOMContentLoaded", () => {
             "rare rainbow": 1,
             "rare shiny": 4,
             "shiny rare": 4,
+            "pikachu rare": 45,
+            "futuristic rare": 0.75,
+            "rgb rare": 1,
         };
         return cards.map((card) => {
             const rarity = String(card.rarity || "Sem raridade").toLowerCase();
@@ -575,7 +581,7 @@ document.addEventListener("DOMContentLoaded", () => {
         else if (!opening.revealScene.hidden) advanceOpening();
     });
 
-    fetch("./data/collections.json")
+    fetch("./data/collections.json", { cache: "no-cache" })
         .then((response) => {
             if (!response.ok) throw new Error(`Falha ${response.status}`);
             return response.json();

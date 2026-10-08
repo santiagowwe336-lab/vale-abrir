@@ -54,8 +54,9 @@ def buscar_colecoes_api():
     return payload.get("data", [])
 
 
-def importar_colecoes():
-    colecoes_api = buscar_colecoes_api()
+def importar_colecoes(colecoes_api=None, commit=True):
+    if colecoes_api is None:
+        colecoes_api = buscar_colecoes_api()
     criadas = 0
     atualizadas = 0
 
@@ -82,7 +83,10 @@ def importar_colecoes():
         colecao.simbolo_url = imagens.get("symbol")
         colecao.logo_url = imagens.get("logo")
 
-    db.session.commit()
+    if commit:
+        db.session.commit()
+    else:
+        db.session.flush()
     return {"criadas": criadas, "atualizadas": atualizadas, "total_api": len(colecoes_api)}
 
 
@@ -130,8 +134,13 @@ def _aplicar_preco_brasil(carta, colecao):
     return True
 
 
-def importar_cartas_da_colecao(colecao, atualizar_precos_brasil=False):
-    cartas_api = buscar_cartas_colecao_api(colecao.api_id)
+def importar_cartas_da_colecao(
+    colecao, atualizar_precos_brasil=False, cartas_api=None, commit=True,
+):
+    if cartas_api is None:
+        cartas_api = buscar_cartas_colecao_api(colecao.api_id)
+    else:
+        cartas_api = sorted(cartas_api, key=_ordenacao_numero_carta)
     chances_estimadas = estimar_chances_por_carta(cartas_api)
     criadas = 0
     atualizadas = 0
@@ -178,7 +187,10 @@ def importar_cartas_da_colecao(colecao, atualizar_precos_brasil=False):
             except PrecoBrasilError as exc:
                 erro_preco_brasil = str(exc)
 
-    db.session.commit()
+    if commit:
+        db.session.commit()
+    else:
+        db.session.flush()
     return {
         "criadas": criadas,
         "atualizadas": atualizadas,

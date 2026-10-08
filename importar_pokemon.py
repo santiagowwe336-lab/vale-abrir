@@ -8,6 +8,7 @@ from app.services.pokemon_api import (
     importar_colecoes,
 )
 from app.services.pokemon_bulk_import import criar_todos_os_packs_pokemon
+from app.services.pokemon_catalog_sync import importar_novas_colecoes
 from app.services.pokemon_pack_builder import criar_ou_atualizar_pack_da_colecao
 
 
@@ -47,6 +48,11 @@ def main():
         help="Importa todas as coleções, suas cartas e cria todos os packs por R$ 14,99.",
     )
     parser.add_argument(
+        "--novas-colecoes",
+        action="store_true",
+        help="Busca novas colecoes no catalogo publico pokemon-tcg-data e cria packs.",
+    )
+    parser.add_argument(
         "--limpar-banco",
         action="store_true",
         help="Apaga os dados locais antes da importação completa.",
@@ -57,10 +63,29 @@ def main():
         help="Intervalo entre coleções; sem API key o padrão é 2,1 segundos.",
     )
     args = parser.parse_args()
+    if args.novas_colecoes and (
+        args.todos_os_packs or args.limpar_banco or args.colecao_id or args.colecao_api_id
+    ):
+        parser.error("Use --novas-colecoes sem outras opcoes de importacao.")
 
     app = create_app()
     with app.app_context():
         try:
+            if args.novas_colecoes:
+                resumo = importar_novas_colecoes(
+                    progresso=lambda mensagem: print(mensagem, flush=True),
+                )
+                print(
+                    f"Concluido: {resumo['colecoes_criadas']} novas colecoes, "
+                    f"{resumo['cartas_criadas']} cartas, {resumo['packs_criados']} packs "
+                    f"e {len(resumo['falhas'])} falhas.",
+                    flush=True,
+                )
+                if resumo["falhas"]:
+                    detalhes = ", ".join(item["api_id"] for item in resumo["falhas"])
+                    raise SystemExit(f"Importacao incompleta. Pendentes: {detalhes}")
+                return
+
             if args.limpar_banco:
                 if not args.todos_os_packs:
                     raise SystemExit("Use --limpar-banco junto com --todos-os-packs.")

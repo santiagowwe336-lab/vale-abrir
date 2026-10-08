@@ -51,9 +51,16 @@ Para importar ou atualizar os dados Pokémon pelo terminal:
 
 ```powershell
 python importar_pokemon.py
+python importar_pokemon.py --novas-colecoes
 python importar_pokemon.py --colecao-api-id sv1
 python importar_pokemon.py --todos-os-packs
 ```
+
+Para buscar apenas coleções novas, use `--novas-colecoes`. A varredura consulta o
+catálogo `pokemon-tcg-data`, valida todas as cartas de cada coleção ausente e
+importa a coleção junto com seu pack. Coleções, cartas e valores já cadastrados
+são preservados. Se uma coleção falhar, o comando informa a pendência e retorna
+um código de erro; execute novamente para tentar as coleções ainda ausentes.
 
 A chave da Pokémon TCG API é opcional, mas melhora os limites de uso:
 
@@ -74,11 +81,15 @@ python update_card_prices.py --limit 500 --delay 1
 
 Os valores exibidos são estimativas e podem variar.
 
+As raridades Pikachu Rare, Futuristic Rare e RGB Rare usam estimativas locais por
+raridade. Essas estimativas não representam preços individuais de mercado nem
+taxas oficiais de abertura.
+
 ## Publicar no GitHub Pages
 
 O diretório `docs/` contém uma versão totalmente estática do simulador. Ela executa a simulação e a abertura das cartas diretamente no navegador, sem Flask ou SQLite no servidor.
 
-O snapshot atual já contém as 174 coleções e pode ser testado localmente com:
+O snapshot atual já contém as 176 coleções e pode ser testado localmente com:
 
 ```powershell
 python -m http.server 8000 -d docs
@@ -86,7 +97,14 @@ python -m http.server 8000 -d docs
 
 Depois acesse `http://127.0.0.1:8000`.
 
-Para atualizar os arquivos estáticos a partir do banco local e baixar coleções ausentes:
+Para procurar novas coleções e atualizar os arquivos estáticos a partir do banco local:
+
+```powershell
+python importar_pokemon.py --novas-colecoes
+python build_github_pages.py
+```
+
+Para também baixar cartas de coleções que ainda não têm dados locais nem snapshot:
 
 ```powershell
 python build_github_pages.py --fetch-missing

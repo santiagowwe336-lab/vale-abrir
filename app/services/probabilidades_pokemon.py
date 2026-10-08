@@ -29,6 +29,10 @@ CHANCE_RARIDADE_POR_PACK = {
     "amazing rare": 4.0,
     "ace spec rare": 5.0,
     "trainer gallery rare holo": 8.0,
+    # Estimativas locais para as raridades de 30th Celebration; não são pull rates oficiais.
+    "pikachu rare": 45.0,
+    "futuristic rare": 0.75,
+    "rgb rare": 1.0,
 }
 
 

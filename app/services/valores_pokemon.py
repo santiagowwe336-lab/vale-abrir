@@ -23,6 +23,9 @@ VALOR_PADRAO_RARIDADE_BRL = {
     "special illustration rare": 90.00,
     "hyper rare": 120.00,
     "rare secret": 120.00,
+    "pikachu rare": 2.50,
+    "futuristic rare": 120.00,
+    "rgb rare": 120.00,
 }
 
 
