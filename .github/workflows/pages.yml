@@ -4,22 +4,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  workflow_call:
-    inputs:
-      ref:
-        description: Commit a publicar
-        type: string
-        required: false
-        default: ""
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# Deploys em fila: cancelar um deploy em andamento derruba os dois.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -30,8 +24,6 @@ jobs:
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v6
-        with:
-          ref: ${{ inputs.ref || github.sha }}
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5

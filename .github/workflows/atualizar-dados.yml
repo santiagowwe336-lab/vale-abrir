@@ -20,9 +20,7 @@ jobs:
     timeout-minutes: 40
     permissions:
       contents: write
-    outputs:
-      alterado: ${{ steps.salvar.outputs.alterado }}
-      sha: ${{ steps.salvar.outputs.sha }}
+      actions: write
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v6
@@ -55,17 +53,11 @@ jobs:
             git push origin "HEAD:${GITHUB_REF_NAME}"
             echo "alterado=true" >> "$GITHUB_OUTPUT"
           fi
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-  # Commits feitos pelo GITHUB_TOKEN não disparam outros workflows,
-  # então a publicação no GitHub Pages é chamada daqui.
-  publicar:
-    needs: atualizar
-    if: github.ref == 'refs/heads/main' && needs.atualizar.outputs.alterado == 'true'
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/pages.yml
-    with:
-      ref: ${{ needs.atualizar.outputs.sha }}
+      # Commits feitos pelo GITHUB_TOKEN não disparam o workflow de publicação
+      # sozinhos; um workflow_dispatch dispara.
+      - name: Publicar o site
+        if: github.ref == 'refs/heads/main' && steps.salvar.outputs.alterado == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
