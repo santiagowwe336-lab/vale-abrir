@@ -96,8 +96,17 @@ class PrecoTest(unittest.TestCase):
     def test_comum_usa_normal(self):
         self.assertEqual(ad.escolher_preco_usd(self.precos, "Common"), (0.12, "normal"))
 
-    def test_rara_usa_holo_e_limita_preco_medio(self):
-        self.assertEqual(ad.escolher_preco_usd(self.precos, "Rare Holo"), (6.0, "holofoil"))
+    def test_rara_usa_holo(self):
+        precos = self.precos + [{"subTypeName": "Holofoil", "marketPrice": 3.5}]
+        self.assertEqual(ad.escolher_preco_usd(precos, "Rare Holo"), (3.5, "holofoil"))
+
+    def test_preco_de_anuncio_sem_vendas_e_ignorado(self):
+        # O holo só tem anúncios (sem marketPrice): usa a versão com vendas.
+        self.assertEqual(ad.escolher_preco_usd(self.precos, "Rare Holo"), (0.12, "normal"))
+        self.assertEqual(
+            ad.escolher_preco_usd([{"subTypeName": "Holofoil", "lowPrice": 18500, "midPrice": 29250}], "Rare Holo Star"),
+            (None, None),
+        )
 
     def test_sem_precos(self):
         self.assertEqual(ad.escolher_preco_usd([{"subTypeName": "Normal"}], "Rare"), (None, None))
@@ -136,6 +145,23 @@ class EstimadorTest(unittest.TestCase):
     def test_estimativa_legada(self):
         self.assertTrue(ad.eh_estimativa_legada({"raridade": "Mega Hyper Rare", "valor": 1.0}))
         self.assertFalse(ad.eh_estimativa_legada({"raridade": "Rare", "valor": 1.14}))
+
+
+class RaridadeTest(unittest.TestCase):
+    def test_correcoes(self):
+        self.assertEqual(ad.raridade_corrigida({"id": "me55-R", "raridade": "Common"}), "RGB Rare")
+        self.assertEqual(ad.raridade_corrigida({"id": "zsv10pt5-171", "raridade": "Rare"}), "Special Illustration Rare")
+        self.assertEqual(ad.raridade_corrigida({"id": "pl4-SH11", "numero": "SH11", "raridade": "Rare"}), "Rare Secret")
+        self.assertEqual(ad.raridade_corrigida({"id": "sv1-1", "numero": "1", "raridade": "Common"}), "Common")
+
+    def test_pack_modelado(self):
+        self.assertTrue(ad.pack_modelado([{"raridade": "Common"}, {"raridade": "Rare"}, {"raridade": "Promo"}]))
+        self.assertFalse(ad.pack_modelado([{"raridade": "Promo"}, {"raridade": "Promo"}, {"raridade": "Rare"}]))
+
+    def test_raridade_suspeita(self):
+        cartas = [{"id": f"r{i}", "raridade": "Rare", "valor": 1.0, "valor_usd": 0.2} for i in range(10)]
+        cartas.append({"id": "chase", "raridade": "Rare", "valor": 3000.0, "valor_usd": 520.0})
+        self.assertEqual([item["carta"] for item in ad.raridades_suspeitas(cartas)], ["chase"])
 
 
 class OrdemTest(unittest.TestCase):

@@ -46,9 +46,19 @@ TCGCSV_URL = "https://tcgcsv.com/tcgplayer/3"
 USER_AGENT = "ValeAbrir/2.0 (+https://github.com/santiagowwe336-lab/vale-abrir)"
 CARTAS_POR_PACK = 6
 
-# A fonte JSON classifica estas variantes como Common; o catálogo de referência
-# identifica as três como RGB Rare: https://scrydex.com/pokemon/expansions/30th-celebration/me55
-RARIDADES_CORRIGIDAS = {"me55-R": "RGB Rare", "me55-G": "RGB Rare", "me55-B": "RGB Rare"}
+# Raridades erradas na fonte pokemon-tcg-data.
+RARIDADES_CORRIGIDAS = {
+    # A fonte classifica as variantes como Common; o catálogo de referência
+    # identifica as três como RGB Rare: https://scrydex.com/pokemon/expansions/30th-celebration/me55
+    "me55-R": "RGB Rare", "me55-G": "RGB Rare", "me55-B": "RGB Rare",
+    # Victini 171/172 é a última Special Illustration Rare de Black Bolt e White
+    # Flare, mas aparece como Rare na fonte e ganhava a chance de uma Rare comum.
+    "zsv10pt5-171": "Special Illustration Rare",
+    "rsv10pt5-172": "Special Illustration Rare",
+}
+# Os Pokémon brilhantes "SH" de Diamond & Pearl e Platinum são raras secretas,
+# mas a fonte os classifica como Rare.
+RARIDADES_SH = {"rare", "rare holo"}
 
 # Associações fixas coleção -> grupos do TCGCSV, usadas quando a busca automática
 # não acerta. Preencha com os groupId do TCGCSV.
@@ -167,6 +177,33 @@ def normalizar_raridade(raridade):
     return normalizar_texto(raridade or "Sem raridade").replace("_", " ")
 
 
+def raridade_corrigida(carta):
+    """Raridade da carta com as correções conhecidas da fonte."""
+    raridade = carta.get("raridade") or carta.get("rarity") or "Sem raridade"
+    if carta.get("id") in RARIDADES_CORRIGIDAS:
+        return RARIDADES_CORRIGIDAS[carta["id"]]
+    numero = str(carta.get("numero") or carta.get("number") or "").upper()
+    if re.fullmatch(r"SH\d+", numero) and normalizar_raridade(raridade) in RARIDADES_SH:
+        return "Rare Secret"
+    return raridade
+
+
+def pack_modelado(cartas):
+    """Indica se a maioria das cartas tem raridade com chance estimada.
+
+    Coleções de promos (Promo, Sem raridade, Classic Collection) não têm uma
+    estrutura de pack conhecida; o valor esperado por pack não faz sentido nelas.
+    """
+    if not cartas:
+        return False
+    modeladas = sum(
+        1 for carta in cartas
+        if normalizar_raridade(carta.get("raridade")) in CHANCE_RARIDADE_POR_PACK
+        or normalizar_raridade(carta.get("raridade")) in RARIDADES_COM_SLOTS_FIXOS
+    )
+    return modeladas / len(cartas) >= 0.5
+
+
 def normalizar_numero(numero):
     texto = str(numero or "").strip().lower()
     if "/" in texto:
@@ -253,6 +290,31 @@ def valor_esperado_por_pack(cartas):
         return 0.0
     media = sum(peso * float(carta.get("valor") or 0) for peso, carta in zip(pesos, cartas)) / total
     return round(media * CARTAS_POR_PACK, 2)
+
+
+def raridades_suspeitas(cartas, fator=25, minimo_brl=200):
+    """Cartas de raridade baixa que valem muito mais que as colegas de raridade.
+
+    Costumam ser cartas especiais classificadas com a raridade errada na fonte,
+    o que lhes dá uma chance alta demais. Vão para o relatório, para revisão.
+    """
+    por_raridade = defaultdict(list)
+    for carta in cartas:
+        if carta.get("valor_usd") is not None:
+            por_raridade[normalizar_raridade(carta.get("raridade"))].append(float(carta["valor"]))
+    suspeitas = []
+    for carta in cartas:
+        raridade = normalizar_raridade(carta.get("raridade"))
+        valores = por_raridade.get(raridade, [])
+        if raridade not in {"common", "uncommon", "rare", "rare holo", "double rare"} or len(valores) < 4:
+            continue
+        mediana = statistics.median(valores)
+        if carta.get("valor_usd") is not None and carta["valor"] >= minimo_brl and carta["valor"] > fator * mediana:
+            suspeitas.append(
+                {"carta": carta["id"], "nome": carta.get("nome"), "raridade": carta.get("raridade"),
+                 "valor_brl": carta["valor"], "mediana_raridade_brl": round(mediana, 2)}
+            )
+    return suspeitas
 
 
 def eh_estimativa_legada(carta):
@@ -413,7 +475,7 @@ def normalizar_cartas_remotas(cartas_api):
     cartas = []
     for carta in cartas_api:
         imagens = carta.get("images") or {}
-        raridade = RARIDADES_CORRIGIDAS.get(carta["id"]) or carta.get("rarity") or "Sem raridade"
+        raridade = raridade_corrigida(carta)
         imagem = imagens.get("small") if _url_https(imagens.get("small")) else imagens.get("large")
         cartas.append(
             {
@@ -555,24 +617,19 @@ PREFERENCIA_COMUM = ("normal", "unlimited", "holofoil", "unlimited holofoil", "r
 PREFERENCIA_RARA = ("holofoil", "unlimited holofoil", "normal", "unlimited", "reverse holofoil", "1st edition holofoil", "1st edition")
 
 
-def _valor_preco(preco):
-    mercado = preco.get("marketPrice")
-    medio = preco.get("midPrice")
-    minimo = preco.get("lowPrice")
-    if mercado:
-        return float(mercado)
-    if medio and minimo:
-        return float(min(medio, minimo * 3))
-    if medio or minimo:
-        return float(medio or minimo)
-    return None
-
-
 def escolher_preco_usd(precos, raridade):
+    """Preço de mercado (média das vendas recentes) da versão mais comum da carta.
+
+    Preços de anúncio (lowPrice/midPrice) sem vendas registradas não são usados:
+    em cartas pouco negociadas eles chegam a dezenas de vezes o valor real.
+    """
     validos = {}
     for preco in precos:
-        valor = _valor_preco(preco)
-        if valor is not None and valor > 0:
+        try:
+            valor = float(preco.get("marketPrice") or 0)
+        except (TypeError, ValueError):
+            continue
+        if valor > 0:
             validos.setdefault(normalizar_texto(preco.get("subTypeName")), valor)
     if not validos:
         return None, None
@@ -741,6 +798,7 @@ def atualizar(usar_precos=True, buscar_colecoes=True, log=print):
         "sem_preco_de_mercado": [],
         "grupos_tcgplayer": {},
         "maiores_valores": [],
+        "possiveis_raridades_erradas": [],
     }
     sessao = criar_sessao()
 
@@ -787,13 +845,19 @@ def atualizar(usar_precos=True, buscar_colecoes=True, log=print):
             ]
             log(f"[{posicao}/{len(colecoes)}] {colecao['nome']}: {len(precos)}/{len(cartas)} cartas com preço.")
 
-    # Aplica os preços de mercado e o câmbio.
+    # Corrige raridades, aplica os preços de mercado e o câmbio.
     for api_id, dados in conjuntos.items():
         precos = precos_por_colecao.get(api_id)
         for carta in dados["cartas"]:
+            carta["raridade"] = raridade_corrigida(carta)
             legado_estimado = "valor_usd" not in carta and "estimado" not in carta and eh_estimativa_legada(carta)
-            if precos is not None and carta["id"] in precos:
-                carta["valor_usd"] = precos[carta["id"]]["usd"]
+            if precos is not None:
+                # A coleção foi consultada agora: o preço de mercado é o atual ou nenhum.
+                if carta["id"] in precos:
+                    carta["valor_usd"] = precos[carta["id"]]["usd"]
+                else:
+                    carta.pop("valor_usd", None)
+                    carta["estimado"] = True
             if carta.get("valor_usd") is not None:
                 carta["valor"] = round(float(carta["valor_usd"]) * taxa, 2)
                 carta.pop("estimado", None)
@@ -826,7 +890,10 @@ def atualizar(usar_precos=True, buscar_colecoes=True, log=print):
         topo = max(cartas, key=lambda carta: float(carta.get("valor") or 0))
         colecao["total"] = len(cartas)
         colecao["cobertura_precos"] = round(100 * com_mercado / len(cartas))
-        colecao["valor_esperado_pack"] = valor_esperado_por_pack(cartas)
+        colecao["valor_esperado_pack"] = valor_esperado_por_pack(cartas) if pack_modelado(cartas) else None
+        relatorio["possiveis_raridades_erradas"].extend(
+            {"colecao": colecao["id"], **item} for item in raridades_suspeitas(cartas)
+        )
         colecao["destaque"] = {"nome": topo["nome"], "valor": topo["valor"], "estimado": bool(topo.get("estimado"))}
         colecao["arquivo"] = f"sets/{nome_arquivo(colecao['id'])}"
         if fonte is not None and not precos_por_colecao.get(colecao["id"]):
