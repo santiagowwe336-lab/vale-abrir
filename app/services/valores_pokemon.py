@@ -26,6 +26,31 @@ VALOR_PADRAO_RARIDADE_BRL = {
     "pikachu rare": 2.50,
     "futuristic rare": 120.00,
     "rgb rare": 120.00,
+    "promo": 8.00,
+    "rare rainbow": 50.00,
+    "rare holo v": 5.00,
+    "rare holo vmax": 15.00,
+    "rare holo vstar": 10.00,
+    "rare holo gx": 15.00,
+    "rare holo lv.x": 30.00,
+    "rare shiny gx": 60.00,
+    "rare shiny": 15.00,
+    "shiny rare": 15.00,
+    "shiny ultra rare": 30.00,
+    "trainer gallery rare holo": 25.00,
+    "radiant rare": 8.00,
+    "amazing rare": 25.00,
+    "ace spec rare": 5.00,
+    "rare break": 6.00,
+    "rare prism star": 15.00,
+    "rare prime": 15.00,
+    "rare holo star": 300.00,
+    "legend": 20.00,
+    "rare shining": 100.00,
+    "classic collection": 30.00,
+    "mega attack rare": 40.00,
+    "mega hyper rare": 600.00,
+    "black white rare": 800.00,
 }
 
 
@@ -38,7 +63,7 @@ def _headers_pokemon_api():
 
 
 def _normalizar(texto):
-    return (texto or "").strip().lower()
+    return (texto or "").strip().lower().replace("_", " ")
 
 
 def _primeiro_valor(dados, chaves):

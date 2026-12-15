@@ -9,7 +9,7 @@ O fluxo principal é direto:
 3. Abre o pack e revela as seis cartas, uma por vez.
 4. Vê o resumo das cartas sorteadas e o valor estimado de cada uma.
 
-O resultado não compara gasto, lucro ou prejuízo. Ele mostra somente o valor das cartas da simulação.
+O resultado não compara gasto, lucro ou prejuízo. Ele mostra o valor das cartas da simulação, a média por pack, a carta mais valiosa e quanto a abertura ficou acima ou abaixo do valor esperado.
 
 Na abertura interativa, as cartas de maior raridade e valor ficam para o final de cada pack. É possível avançar por clique, toque, gesto lateral ou teclado. Simulações acima de dez packs mostram seis destaques antes do resumo completo.
 
@@ -71,7 +71,47 @@ python run.py
 
 ## Valores das cartas
 
-A simulação usa o valor salvo em cada carta do pack. Os preços podem vir do cache local, de fontes internacionais convertidas para real ou da estimativa por raridade quando não existe um preço disponível.
+No site publicado, o valor de cada carta é o **preço de mercado do TCGplayer**
+(média das vendas recentes, em dólar, obtida pelo [TCGCSV](https://tcgcsv.com))
+convertido para real pela cotação do dia (AwesomeAPI, Frankfurter/BCE ou PTAX do
+Banco Central, nessa ordem). Preços só de anúncio, sem vendas, não são usados.
+
+Cartas sem preço de mercado recebem uma estimativa: a mediana de mercado das
+cartas da mesma raridade na coleção, ou no catálogo todo, ou um valor fixo por
+raridade. No site, elas aparecem marcadas como **estimado**.
+
+Cada coleção também mostra o **valor esperado por pack** (média ponderada pelas
+chances estimadas) e a carta mais valiosa. Coleções de promos, sem estrutura de
+pack, não têm valor esperado.
+
+### Atualização automática
+
+O workflow `.github/workflows/atualizar-dados.yml` roda toda segunda-feira e
+também pode ser disparado em **Actions › Atualizar coleções e preços › Run workflow**.
+Ele executa `atualizar_dados.py`, que:
+
+1. importa coleções novas do catálogo `pokemon-tcg-data`;
+2. atualiza o câmbio e os preços de mercado de todas as cartas;
+3. recalcula chances, valor esperado e destaques;
+4. grava `docs/data` e o relatório `dados/relatorio-atualizacao.json`, faz o commit e publica o site.
+
+Para rodar localmente:
+
+```powershell
+python atualizar_dados.py               # tudo
+python atualizar_dados.py --sem-precos  # só coleções novas e câmbio
+python -m unittest tests.test_atualizar_dados
+```
+
+O relatório lista a associação entre coleções e grupos do TCGplayer, as coleções
+sem preço e `possiveis_raridades_erradas`: cartas que valem muito mais que as
+colegas da mesma raridade, o que costuma indicar raridade errada na fonte.
+Correções conhecidas ficam em `RARIDADES_CORRIGIDAS`, e associações manuais de
+grupos em `GRUPOS_MANUAIS`, ambas em `atualizar_dados.py`.
+
+### App Flask local
+
+A simulação local usa o valor salvo em cada carta do pack. Os preços podem vir do cache local, de fontes internacionais convertidas para real ou da estimativa por raridade quando não existe um preço disponível.
 
 Para atualizar o cache de preços em lote:
 
@@ -89,7 +129,7 @@ taxas oficiais de abertura.
 
 O diretório `docs/` contém uma versão totalmente estática do simulador. Ela executa a simulação e a abertura das cartas diretamente no navegador, sem Flask ou SQLite no servidor.
 
-O snapshot atual já contém as 176 coleções e pode ser testado localmente com:
+O snapshot atual já contém as 177 coleções e pode ser testado localmente com:
 
 ```powershell
 python -m http.server 8000 -d docs
@@ -97,12 +137,16 @@ python -m http.server 8000 -d docs
 
 Depois acesse `http://127.0.0.1:8000`.
 
-Para procurar novas coleções e atualizar os arquivos estáticos a partir do banco local:
+Normalmente não é preciso gerar nada à mão: o workflow semanal mantém `docs/data` atualizado.
+Para regenerar os arquivos estáticos a partir do banco local:
 
 ```powershell
 python importar_pokemon.py --novas-colecoes
 python build_github_pages.py
 ```
+
+Ao final, `build_github_pages.py` chama o atualizador para recompor câmbio e preços de mercado
+(use `--sem-precos` para pular essa etapa).
 
 Para também baixar cartas de coleções que ainda não têm dados locais nem snapshot:
 
@@ -117,4 +161,4 @@ Para publicar:
 3. Em `Build and deployment`, escolha `GitHub Actions` como fonte.
 4. O workflow `.github/workflows/pages.yml` publicará automaticamente a pasta `docs/`.
 
-Novos pushes no branch `main` atualizam o site automaticamente. O banco `instance/database.db` continua ignorado pelo Git e não é publicado.
+Novos pushes no branch `main` atualizam o site automaticamente, assim como a atualização semanal de preços. O banco `instance/database.db` continua ignorado pelo Git e não é publicado.

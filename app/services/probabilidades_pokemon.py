@@ -33,11 +33,35 @@ CHANCE_RARIDADE_POR_PACK = {
     "pikachu rare": 45.0,
     "futuristic rare": 0.75,
     "rgb rare": 1.0,
+    # Raridades que antes caíam na chance uniforme (100 / total de cartas), o que
+    # deixava, por exemplo, uma Mega Hyper Rare mais comum que cada SIR.
+    # Mantenha em sincronia com atualizar_dados.py.
+    "rare holo v": 14.0,
+    "holo rare v": 14.0,
+    "rare holo vmax": 4.5,
+    "holo rare vmax": 4.5,
+    "rare holo vstar": 3.5,
+    "holo rare vstar": 3.5,
+    "rare holo gx": 12.5,
+    "rare holo lv.x": 8.0,
+    "rare holo lv x": 8.0,
+    "rare shiny gx": 1.5,
+    "rare break": 8.0,
+    "rare prism star": 6.0,
+    "rare prime": 8.0,
+    "rare holo star": 1.5,
+    "legend": 4.0,
+    "rare shining": 3.0,
+    "radiant rare": 6.0,
+    "rare ace": 5.0,
+    "mega attack rare": 1.0,
+    "mega hyper rare": 0.15,
+    "black white rare": 0.3,
 }
 
 
 def _normalizar(texto):
-    texto = (texto or "").strip().lower()
+    texto = (texto or "").strip().lower().replace("_", " ")
     texto = unicodedata.normalize("NFKD", texto)
     return "".join(caractere for caractere in texto if not unicodedata.combining(caractere))
 

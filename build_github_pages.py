@@ -10,6 +10,7 @@ import requests
 
 from app import create_app
 from app.models import ColecaoPokemon, Pack
+from app.services.cambio import CambioError, cotacao_para_brl
 from app.services.probabilidades_pokemon import estimar_chances_por_carta
 from app.services.valores_pokemon import valor_estimado_por_raridade_brl
 
@@ -115,13 +116,23 @@ def _normalizar_cartas_remotas(cartas_api):
     return cartas
 
 
+def _taxa_usd_brl():
+    manual = os.getenv("STATIC_USD_BRL_RATE")
+    if manual:
+        return float(manual.replace(",", "."))
+    try:
+        return float(cotacao_para_brl("USD")["taxa"])
+    except CambioError:
+        return 5.00
+
+
 def construir(fetch_missing=False):
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     SETS_DIR.mkdir(parents=True, exist_ok=True)
     (DOCS_DIR / "assets").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / "app" / "static" / "css" / "style.css", DOCS_DIR / "assets" / "style.css")
 
-    taxa_usd = float(os.getenv("STATIC_USD_BRL_RATE", "5.00"))
+    taxa_usd = _taxa_usd_brl()
     app = create_app()
     sessao = requests.Session()
     falhas = []
@@ -228,8 +239,18 @@ def main():
         action="store_true",
         help="Baixa do repositório pokemon-tcg-data as coleções ausentes no SQLite.",
     )
+    parser.add_argument(
+        "--sem-precos",
+        action="store_true",
+        help="Não atualiza câmbio e preços de mercado depois de gerar os arquivos.",
+    )
     args = parser.parse_args()
     falhas = construir(fetch_missing=args.fetch_missing)
+    # O banco local não guarda os campos do site (preço de mercado, cobertura,
+    # valor esperado). O atualizador recompõe esses dados sobre o snapshot gerado.
+    import atualizar_dados
+
+    atualizar_dados.atualizar(usar_precos=not args.sem_precos, buscar_colecoes=False)
     if falhas:
         raise SystemExit(1)
 

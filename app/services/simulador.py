@@ -24,10 +24,19 @@ def _preco_da_carta(carta):
 
 
 def _nivel_raridade(carta):
-    raridade = (carta.raridade or "").lower()
-    if any(termo in raridade for termo in ("special", "secret", "hyper", "shiny", "illustration", "futuristic", "rgb")):
+    raridade = (carta.raridade or "").lower().replace("_", " ")
+    if any(
+        termo in raridade
+        for termo in (
+            "special", "secret", "hyper", "shiny", "illustration", "futuristic", "rgb",
+            "black white", "mega attack", "shining", "holo star", "rainbow",
+        )
+    ):
         return 5
-    if any(termo in raridade for termo in ("ultra", "rainbow", "gold")):
+    if any(
+        termo in raridade
+        for termo in ("ultra", "gold", "vmax", "vstar", "gx", "lv.x", "radiant", "amazing", "prism", "legend")
+    ):
         return 4
     if "double rare" in raridade or "dupla rara" in raridade:
         return 3
