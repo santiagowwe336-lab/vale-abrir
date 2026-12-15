@@ -4,6 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit a publicar
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -23,6 +30,8 @@ jobs:
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.ref || github.sha }}
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
