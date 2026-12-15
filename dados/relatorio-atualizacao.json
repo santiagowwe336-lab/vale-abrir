@@ -1,0 +1,1324 @@
+{
+  "gerado_em": "2026-12-15T18:43:05+00:00",
+  "colecoes_novas": [
+    {
+      "id": "me6",
+      "nome": "Delta Reign",
+      "cartas": 141
+    }
+  ],
+  "falhas": [],
+  "sem_preco_de_mercado": [
+    "fut20"
+  ],
+  "grupos_tcgplayer": {
+    "me55": [
+      {
+        "groupId": 24722,
+        "nome": "ME: 30th Celebration",
+        "cartas": 161
+      }
+    ],
+    "me55c": [
+      {
+        "groupId": 24837,
+        "nome": "ME: 30th Celebration Classic Collection",
+        "cartas": 30
+      }
+    ],
+    "me5": [
+      {
+        "groupId": 24688,
+        "nome": "ME05: Pitch Black",
+        "cartas": 120
+      }
+    ],
+    "me4": [
+      {
+        "groupId": 24655,
+        "nome": "ME04: Chaos Rising",
+        "cartas": 122
+      }
+    ],
+    "me3": [
+      {
+        "groupId": 24587,
+        "nome": "ME03: Perfect Order",
+        "cartas": 124
+      }
+    ],
+    "me2pt5": [
+      {
+        "groupId": 24541,
+        "nome": "ME: Ascended Heroes",
+        "cartas": 295
+      }
+    ],
+    "me2": [
+      {
+        "groupId": 24448,
+        "nome": "ME02: Phantasmal Flames",
+        "cartas": 130
+      }
+    ],
+    "me1": [
+      {
+        "groupId": 24380,
+        "nome": "ME01: Mega Evolution",
+        "cartas": 188
+      }
+    ],
+    "zsv10pt5": [
+      {
+        "groupId": 24325,
+        "nome": "SV: Black Bolt",
+        "cartas": 171
+      }
+    ],
+    "rsv10pt5": [
+      {
+        "groupId": 24326,
+        "nome": "SV: White Flare",
+        "cartas": 173
+      }
+    ],
+    "sv10": [
+      {
+        "groupId": 24269,
+        "nome": "SV10: Destined Rivals",
+        "cartas": 244
+      }
+    ],
+    "sv9": [
+      {
+        "groupId": 24073,
+        "nome": "SV09: Journey Together",
+        "cartas": 190
+      }
+    ],
+    "sv8pt5": [
+      {
+        "groupId": 23821,
+        "nome": "SV: Prismatic Evolutions",
+        "cartas": 180
+      }
+    ],
+    "sv8": [
+      {
+        "groupId": 23651,
+        "nome": "SV08: Surging Sparks",
+        "cartas": 252
+      }
+    ],
+    "sv7": [
+      {
+        "groupId": 23537,
+        "nome": "SV07: Stellar Crown",
+        "cartas": 175
+      }
+    ],
+    "sv6pt5": [
+      {
+        "groupId": 23529,
+        "nome": "SV: Shrouded Fable",
+        "cartas": 99
+      }
+    ],
+    "sv6": [
+      {
+        "groupId": 23473,
+        "nome": "SV06: Twilight Masquerade",
+        "cartas": 226
+      }
+    ],
+    "sv5": [
+      {
+        "groupId": 23381,
+        "nome": "SV05: Temporal Forces",
+        "cartas": 218
+      }
+    ],
+    "sv4pt5": [
+      {
+        "groupId": 23353,
+        "nome": "SV: Paldean Fates",
+        "cartas": 245
+      }
+    ],
+    "sv4": [
+      {
+        "groupId": 23286,
+        "nome": "SV04: Paradox Rift",
+        "cartas": 266
+      }
+    ],
+    "sv3pt5": [
+      {
+        "groupId": 23237,
+        "nome": "SV: Scarlet & Violet 151",
+        "cartas": 207
+      }
+    ],
+    "sv3": [
+      {
+        "groupId": 23228,
+        "nome": "SV03: Obsidian Flames",
+        "cartas": 230
+      }
+    ],
+    "sv2": [
+      {
+        "groupId": 23120,
+        "nome": "SV02: Paldea Evolved",
+        "cartas": 279
+      }
+    ],
+    "sv1": [
+      {
+        "groupId": 22873,
+        "nome": "SV01: Scarlet & Violet Base Set",
+        "cartas": 258
+      }
+    ],
+    "sve": [
+      {
+        "groupId": 24382,
+        "nome": "SVE: Scarlet & Violet Energies",
+        "cartas": 16
+      }
+    ],
+    "swsh12pt5": [
+      {
+        "groupId": 17688,
+        "nome": "SWSH: Crown Zenith",
+        "cartas": 160
+      }
+    ],
+    "swsh12pt5gg": [
+      {
+        "groupId": 17689,
+        "nome": "SWSH: Crown Zenith: Galarian Gallery",
+        "cartas": 70
+      }
+    ],
+    "svp": [
+      {
+        "groupId": 22872,
+        "nome": "SV: Scarlet & Violet Promo Cards",
+        "cartas": 155
+      }
+    ],
+    "swsh12": [
+      {
+        "groupId": 3170,
+        "nome": "SWSH12: Silver Tempest",
+        "cartas": 215
+      }
+    ],
+    "swsh12tg": [
+      {
+        "groupId": 17674,
+        "nome": "SWSH12: Silver Tempest Trainer Gallery",
+        "cartas": 30
+      }
+    ],
+    "swsh11": [
+      {
+        "groupId": 3118,
+        "nome": "SWSH11: Lost Origin",
+        "cartas": 217
+      }
+    ],
+    "swsh11tg": [
+      {
+        "groupId": 3172,
+        "nome": "SWSH11: Lost Origin Trainer Gallery",
+        "cartas": 30
+      }
+    ],
+    "mcd22": [
+      {
+        "groupId": 3150,
+        "nome": "McDonald's Promos 2022",
+        "cartas": 15
+      }
+    ],
+    "pgo": [
+      {
+        "groupId": 3064,
+        "nome": "Pokemon GO",
+        "cartas": 88
+      }
+    ],
+    "swsh10": [
+      {
+        "groupId": 3040,
+        "nome": "SWSH10: Astral Radiance",
+        "cartas": 216
+      }
+    ],
+    "swsh10tg": [
+      {
+        "groupId": 3068,
+        "nome": "SWSH10: Astral Radiance Trainer Gallery",
+        "cartas": 30
+      }
+    ],
+    "swsh9": [
+      {
+        "groupId": 2948,
+        "nome": "SWSH09: Brilliant Stars",
+        "cartas": 186
+      }
+    ],
+    "swsh9tg": [
+      {
+        "groupId": 3020,
+        "nome": "SWSH09: Brilliant Stars Trainer Gallery",
+        "cartas": 30
+      }
+    ],
+    "swsh8": [
+      {
+        "groupId": 2906,
+        "nome": "SWSH08: Fusion Strike",
+        "cartas": 284
+      }
+    ],
+    "cel25": [
+      {
+        "groupId": 2867,
+        "nome": "Celebrations",
+        "cartas": 25
+      }
+    ],
+    "cel25c": [
+      {
+        "groupId": 2931,
+        "nome": "Celebrations: Classic Collection",
+        "cartas": 25
+      }
+    ],
+    "swsh7": [
+      {
+        "groupId": 2848,
+        "nome": "SWSH07: Evolving Skies",
+        "cartas": 237
+      }
+    ],
+    "swsh6": [
+      {
+        "groupId": 2807,
+        "nome": "SWSH06: Chilling Reign",
+        "cartas": 233
+      }
+    ],
+    "swsh5": [
+      {
+        "groupId": 2765,
+        "nome": "SWSH05: Battle Styles",
+        "cartas": 183
+      }
+    ],
+    "swsh45": [
+      {
+        "groupId": 2754,
+        "nome": "Shining Fates",
+        "cartas": 73
+      }
+    ],
+    "swsh45sv": [
+      {
+        "groupId": 2781,
+        "nome": "Shining Fates: Shiny Vault",
+        "cartas": 122
+      }
+    ],
+    "mcd21": [
+      {
+        "groupId": 2782,
+        "nome": "McDonald's 25th Anniversary Promos",
+        "cartas": 25
+      }
+    ],
+    "swsh4": [
+      {
+        "groupId": 2701,
+        "nome": "SWSH04: Vivid Voltage",
+        "cartas": 203
+      }
+    ],
+    "swsh35": [
+      {
+        "groupId": 2685,
+        "nome": "Champion's Path",
+        "cartas": 80
+      }
+    ],
+    "fut20": [],
+    "swsh3": [
+      {
+        "groupId": 2675,
+        "nome": "SWSH03: Darkness Ablaze",
+        "cartas": 201
+      }
+    ],
+    "swsh2": [
+      {
+        "groupId": 2626,
+        "nome": "SWSH02: Rebel Clash",
+        "cartas": 209
+      }
+    ],
+    "swsh1": [
+      {
+        "groupId": 2585,
+        "nome": "SWSH01: Sword & Shield Base Set",
+        "cartas": 216
+      }
+    ],
+    "swshp": [
+      {
+        "groupId": 2545,
+        "nome": "SWSH: Sword & Shield Promo Cards",
+        "cartas": 304
+      }
+    ],
+    "sm12": [
+      {
+        "groupId": 2534,
+        "nome": "SM - Cosmic Eclipse",
+        "cartas": 271
+      }
+    ],
+    "mcd19": [
+      {
+        "groupId": 2555,
+        "nome": "McDonald's Promos 2019",
+        "cartas": 12
+      }
+    ],
+    "sm115": [
+      {
+        "groupId": 2480,
+        "nome": "Hidden Fates",
+        "cartas": 69
+      }
+    ],
+    "sma": [
+      {
+        "groupId": 2594,
+        "nome": "Hidden Fates: Shiny Vault",
+        "cartas": 94
+      }
+    ],
+    "sm11": [
+      {
+        "groupId": 2464,
+        "nome": "SM - Unified Minds",
+        "cartas": 258
+      }
+    ],
+    "sm10": [
+      {
+        "groupId": 2420,
+        "nome": "SM - Unbroken Bonds",
+        "cartas": 234
+      }
+    ],
+    "det1": [
+      {
+        "groupId": 2409,
+        "nome": "Detective Pikachu",
+        "cartas": 18
+      }
+    ],
+    "sm9": [
+      {
+        "groupId": 2377,
+        "nome": "SM - Team Up",
+        "cartas": 196
+      }
+    ],
+    "sm8": [
+      {
+        "groupId": 2328,
+        "nome": "SM - Lost Thunder",
+        "cartas": 236
+      }
+    ],
+    "mcd18": [
+      {
+        "groupId": 2364,
+        "nome": "McDonald's Promos 2018",
+        "cartas": 12
+      }
+    ],
+    "sm75": [
+      {
+        "groupId": 2295,
+        "nome": "Dragon Majesty",
+        "cartas": 78
+      }
+    ],
+    "sm7": [
+      {
+        "groupId": 2278,
+        "nome": "SM - Celestial Storm",
+        "cartas": 183
+      }
+    ],
+    "sm6": [
+      {
+        "groupId": 2209,
+        "nome": "SM - Forbidden Light",
+        "cartas": 146
+      }
+    ],
+    "sm5": [
+      {
+        "groupId": 2178,
+        "nome": "SM - Ultra Prism",
+        "cartas": 173
+      }
+    ],
+    "mcd17": [
+      {
+        "groupId": 2148,
+        "nome": "McDonald's Promos 2017",
+        "cartas": 12
+      }
+    ],
+    "sm4": [
+      {
+        "groupId": 2071,
+        "nome": "SM - Crimson Invasion",
+        "cartas": 124
+      }
+    ],
+    "sm35": [
+      {
+        "groupId": 2054,
+        "nome": "Shining Legends",
+        "cartas": 78
+      }
+    ],
+    "sm3": [
+      {
+        "groupId": 1957,
+        "nome": "SM - Burning Shadows",
+        "cartas": 169
+      }
+    ],
+    "sm2": [
+      {
+        "groupId": 1919,
+        "nome": "SM - Guardians Rising",
+        "cartas": 169
+      }
+    ],
+    "smp": [
+      {
+        "groupId": 1861,
+        "nome": "SM Promos",
+        "cartas": 250
+      }
+    ],
+    "sm1": [
+      {
+        "groupId": 1863,
+        "nome": "SM Base Set",
+        "cartas": 163
+      }
+    ],
+    "xy12": [
+      {
+        "groupId": 1842,
+        "nome": "XY - Evolutions",
+        "cartas": 113
+      }
+    ],
+    "mcd16": [
+      {
+        "groupId": 3087,
+        "nome": "McDonald's Promos 2016",
+        "cartas": 12
+      }
+    ],
+    "xy11": [
+      {
+        "groupId": 1815,
+        "nome": "XY - Steam Siege",
+        "cartas": 116
+      }
+    ],
+    "xy10": [
+      {
+        "groupId": 1780,
+        "nome": "XY - Fates Collide",
+        "cartas": 125
+      }
+    ],
+    "g1": [
+      {
+        "groupId": 1728,
+        "nome": "Generations",
+        "cartas": 83
+      },
+      {
+        "groupId": 1729,
+        "nome": "Generations: Radiant Collection",
+        "cartas": 32
+      }
+    ],
+    "xy9": [
+      {
+        "groupId": 1701,
+        "nome": "XY - BREAKpoint",
+        "cartas": 123
+      }
+    ],
+    "mcd15": [
+      {
+        "groupId": 1694,
+        "nome": "McDonald's Promos 2015",
+        "cartas": 12
+      }
+    ],
+    "xy8": [
+      {
+        "groupId": 1661,
+        "nome": "XY - BREAKthrough",
+        "cartas": 164
+      }
+    ],
+    "xy7": [
+      {
+        "groupId": 1576,
+        "nome": "XY - Ancient Origins",
+        "cartas": 100
+      }
+    ],
+    "xy6": [
+      {
+        "groupId": 1534,
+        "nome": "XY - Roaring Skies",
+        "cartas": 110
+      }
+    ],
+    "dc1": [
+      {
+        "groupId": 1525,
+        "nome": "Double Crisis",
+        "cartas": 34
+      }
+    ],
+    "xy5": [
+      {
+        "groupId": 1509,
+        "nome": "XY - Primal Clash",
+        "cartas": 164
+      }
+    ],
+    "xy4": [
+      {
+        "groupId": 1494,
+        "nome": "XY - Phantom Forces",
+        "cartas": 122
+      }
+    ],
+    "xy3": [
+      {
+        "groupId": 1481,
+        "nome": "XY - Furious Fists",
+        "cartas": 113
+      }
+    ],
+    "mcd14": [
+      {
+        "groupId": 1692,
+        "nome": "McDonald's Promos 2014",
+        "cartas": 12
+      }
+    ],
+    "xy2": [
+      {
+        "groupId": 1464,
+        "nome": "XY - Flashfire",
+        "cartas": 109
+      }
+    ],
+    "xy1": [
+      {
+        "groupId": 1387,
+        "nome": "XY Base Set",
+        "cartas": 146
+      }
+    ],
+    "xy0": [
+      {
+        "groupId": 1522,
+        "nome": "Kalos Starter Set",
+        "cartas": 39
+      }
+    ],
+    "bw11": [
+      {
+        "groupId": 1409,
+        "nome": "Legendary Treasures",
+        "cartas": 115
+      },
+      {
+        "groupId": 1465,
+        "nome": "Legendary Treasures: Radiant Collection",
+        "cartas": 25
+      }
+    ],
+    "xyp": [
+      {
+        "groupId": 1451,
+        "nome": "XY Promos",
+        "cartas": 210
+      }
+    ],
+    "bw10": [
+      {
+        "groupId": 1370,
+        "nome": "Plasma Blast",
+        "cartas": 105
+      }
+    ],
+    "bw9": [
+      {
+        "groupId": 1382,
+        "nome": "Plasma Freeze",
+        "cartas": 122
+      }
+    ],
+    "bw8": [
+      {
+        "groupId": 1413,
+        "nome": "Plasma Storm",
+        "cartas": 138
+      }
+    ],
+    "bw7": [
+      {
+        "groupId": 1408,
+        "nome": "Boundaries Crossed",
+        "cartas": 153
+      }
+    ],
+    "dv1": [
+      {
+        "groupId": 1426,
+        "nome": "Dragon Vault",
+        "cartas": 21
+      }
+    ],
+    "bw6": [
+      {
+        "groupId": 1394,
+        "nome": "Dragons Exalted",
+        "cartas": 128
+      }
+    ],
+    "mcd12": [
+      {
+        "groupId": 1427,
+        "nome": "McDonald's Promos 2012",
+        "cartas": 12
+      }
+    ],
+    "bw5": [
+      {
+        "groupId": 1386,
+        "nome": "Dark Explorers",
+        "cartas": 111
+      }
+    ],
+    "bw4": [
+      {
+        "groupId": 1412,
+        "nome": "Next Destinies",
+        "cartas": 103
+      }
+    ],
+    "bw3": [
+      {
+        "groupId": 1385,
+        "nome": "Noble Victories",
+        "cartas": 102
+      }
+    ],
+    "bw2": [
+      {
+        "groupId": 1424,
+        "nome": "Emerging Powers",
+        "cartas": 98
+      }
+    ],
+    "mcd11": [
+      {
+        "groupId": 1401,
+        "nome": "McDonald's Promos 2011",
+        "cartas": 12
+      }
+    ],
+    "bw1": [
+      {
+        "groupId": 1400,
+        "nome": "Black and White",
+        "cartas": 115
+      }
+    ],
+    "bwp": [
+      {
+        "groupId": 1407,
+        "nome": "Black and White Promos",
+        "cartas": 99
+      }
+    ],
+    "col1": [
+      {
+        "groupId": 1415,
+        "nome": "Call of Legends",
+        "cartas": 106
+      }
+    ],
+    "hgss4": [
+      {
+        "groupId": 1381,
+        "nome": "Triumphant",
+        "cartas": 103
+      }
+    ],
+    "hgss3": [
+      {
+        "groupId": 1403,
+        "nome": "Undaunted",
+        "cartas": 91
+      }
+    ],
+    "hgss2": [
+      {
+        "groupId": 1399,
+        "nome": "Unleashed",
+        "cartas": 96
+      }
+    ],
+    "hsp": [
+      {
+        "groupId": 1453,
+        "nome": "HGSS Promos",
+        "cartas": 25
+      }
+    ],
+    "hgss1": [
+      {
+        "groupId": 1402,
+        "nome": "HeartGold SoulSilver",
+        "cartas": 124
+      }
+    ],
+    "ru1": [
+      {
+        "groupId": 1433,
+        "nome": "Rumble",
+        "cartas": 16
+      }
+    ],
+    "pl4": [
+      {
+        "groupId": 1391,
+        "nome": "Arceus",
+        "cartas": 111
+      }
+    ],
+    "pl3": [
+      {
+        "groupId": 1384,
+        "nome": "Supreme Victors",
+        "cartas": 153
+      }
+    ],
+    "pl2": [
+      {
+        "groupId": 1367,
+        "nome": "Rising Rivals",
+        "cartas": 120
+      }
+    ],
+    "pop9": [
+      {
+        "groupId": 1446,
+        "nome": "POP Series 9",
+        "cartas": 17
+      }
+    ],
+    "pl1": [
+      {
+        "groupId": 1406,
+        "nome": "Platinum",
+        "cartas": 133
+      }
+    ],
+    "dp7": [
+      {
+        "groupId": 1369,
+        "nome": "Stormfront",
+        "cartas": 106
+      }
+    ],
+    "pop8": [
+      {
+        "groupId": 1450,
+        "nome": "POP Series 8",
+        "cartas": 17
+      }
+    ],
+    "dp6": [
+      {
+        "groupId": 1417,
+        "nome": "Legends Awakened",
+        "cartas": 146
+      }
+    ],
+    "dp5": [
+      {
+        "groupId": 1390,
+        "nome": "Majestic Dawn",
+        "cartas": 100
+      }
+    ],
+    "pop7": [
+      {
+        "groupId": 1414,
+        "nome": "POP Series 7",
+        "cartas": 17
+      }
+    ],
+    "dp4": [
+      {
+        "groupId": 1405,
+        "nome": "Great Encounters",
+        "cartas": 106
+      }
+    ],
+    "dp3": [
+      {
+        "groupId": 1380,
+        "nome": "Secret Wonders",
+        "cartas": 132
+      }
+    ],
+    "pop6": [
+      {
+        "groupId": 1432,
+        "nome": "POP Series 6",
+        "cartas": 17
+      }
+    ],
+    "dp2": [
+      {
+        "groupId": 1368,
+        "nome": "Mysterious Treasures",
+        "cartas": 124
+      }
+    ],
+    "dpp": [
+      {
+        "groupId": 1421,
+        "nome": "Diamond and Pearl Promos",
+        "cartas": 54
+      }
+    ],
+    "dp1": [
+      {
+        "groupId": 1430,
+        "nome": "Diamond and Pearl",
+        "cartas": 130
+      }
+    ],
+    "pop5": [
+      {
+        "groupId": 1439,
+        "nome": "POP Series 5",
+        "cartas": 17
+      }
+    ],
+    "ex16": [
+      {
+        "groupId": 1383,
+        "nome": "EX Power Keepers",
+        "cartas": 108
+      }
+    ],
+    "ex15": [
+      {
+        "groupId": 1411,
+        "nome": "EX Dragon Frontiers",
+        "cartas": 101
+      }
+    ],
+    "ex14": [
+      {
+        "groupId": 1395,
+        "nome": "EX Crystal Guardians",
+        "cartas": 100
+      }
+    ],
+    "pop4": [
+      {
+        "groupId": 1452,
+        "nome": "POP Series 4",
+        "cartas": 17
+      }
+    ],
+    "ex13": [
+      {
+        "groupId": 1379,
+        "nome": "EX Holon Phantoms",
+        "cartas": 111
+      }
+    ],
+    "pop3": [
+      {
+        "groupId": 1442,
+        "nome": "POP Series 3",
+        "cartas": 17
+      }
+    ],
+    "tk2b": [
+      {
+        "groupId": 1542,
+        "nome": "EX Trainer Kit 2: Plusle & Minun",
+        "cartas": 12
+      }
+    ],
+    "tk2a": [
+      {
+        "groupId": 1542,
+        "nome": "EX Trainer Kit 2: Plusle & Minun",
+        "cartas": 12
+      }
+    ],
+    "ex12": [
+      {
+        "groupId": 1378,
+        "nome": "EX Legend Maker",
+        "cartas": 93
+      }
+    ],
+    "ex11": [
+      {
+        "groupId": 1429,
+        "nome": "EX Delta Species",
+        "cartas": 114
+      }
+    ],
+    "pop2": [
+      {
+        "groupId": 1447,
+        "nome": "POP Series 2",
+        "cartas": 17
+      }
+    ],
+    "ex10": [
+      {
+        "groupId": 1398,
+        "nome": "EX Unseen Forces",
+        "cartas": 145
+      }
+    ],
+    "ex9": [
+      {
+        "groupId": 1410,
+        "nome": "EX Emerald",
+        "cartas": 107
+      }
+    ],
+    "ex8": [
+      {
+        "groupId": 1404,
+        "nome": "EX Deoxys",
+        "cartas": 108
+      }
+    ],
+    "ex7": [
+      {
+        "groupId": 1428,
+        "nome": "EX Team Rocket Returns",
+        "cartas": 111
+      }
+    ],
+    "ex6": [
+      {
+        "groupId": 1419,
+        "nome": "EX FireRed & LeafGreen",
+        "cartas": 115
+      }
+    ],
+    "pop1": [
+      {
+        "groupId": 1422,
+        "nome": "POP Series 1",
+        "cartas": 17
+      }
+    ],
+    "tk1a": [
+      {
+        "groupId": 1543,
+        "nome": "EX Trainer Kit 1: Latias & Latios",
+        "cartas": 10
+      }
+    ],
+    "tk1b": [
+      {
+        "groupId": 1543,
+        "nome": "EX Trainer Kit 1: Latias & Latios",
+        "cartas": 10
+      }
+    ],
+    "ex5": [
+      {
+        "groupId": 1416,
+        "nome": "EX Hidden Legends",
+        "cartas": 102
+      }
+    ],
+    "ex4": [
+      {
+        "groupId": 1377,
+        "nome": "EX Team Magma vs Team Aqua",
+        "cartas": 97
+      }
+    ],
+    "ex3": [
+      {
+        "groupId": 1376,
+        "nome": "EX Dragon",
+        "cartas": 100
+      }
+    ],
+    "np": [
+      {
+        "groupId": 1423,
+        "nome": "Nintendo Promos",
+        "cartas": 40
+      }
+    ],
+    "ex2": [
+      {
+        "groupId": 1392,
+        "nome": "EX Sandstorm",
+        "cartas": 100
+      }
+    ],
+    "ex1": [
+      {
+        "groupId": 1393,
+        "nome": "EX Ruby and Sapphire",
+        "cartas": 109
+      }
+    ],
+    "ecard3": [
+      {
+        "groupId": 1372,
+        "nome": "Skyridge",
+        "cartas": 182
+      }
+    ],
+    "ecard2": [
+      {
+        "groupId": 1397,
+        "nome": "Aquapolis",
+        "cartas": 178
+      }
+    ],
+    "bp": [
+      {
+        "groupId": 1455,
+        "nome": "Best of Promos",
+        "cartas": 9
+      }
+    ],
+    "ecard1": [
+      {
+        "groupId": 1375,
+        "nome": "Expedition",
+        "cartas": 165
+      }
+    ],
+    "base6": [
+      {
+        "groupId": 1374,
+        "nome": "Legendary Collection",
+        "cartas": 110
+      }
+    ],
+    "neo4": [
+      {
+        "groupId": 1444,
+        "nome": "Neo Destiny",
+        "cartas": 112
+      }
+    ],
+    "neo3": [
+      {
+        "groupId": 1389,
+        "nome": "Neo Revelation",
+        "cartas": 66
+      }
+    ],
+    "si1": [
+      {
+        "groupId": 648,
+        "nome": "Southern Islands",
+        "cartas": 18
+      }
+    ],
+    "neo2": [
+      {
+        "groupId": 1434,
+        "nome": "Neo Discovery",
+        "cartas": 75
+      }
+    ],
+    "neo1": [
+      {
+        "groupId": 1396,
+        "nome": "Neo Genesis",
+        "cartas": 111
+      }
+    ],
+    "gym2": [
+      {
+        "groupId": 1440,
+        "nome": "Gym Challenge",
+        "cartas": 132
+      }
+    ],
+    "gym1": [
+      {
+        "groupId": 1441,
+        "nome": "Gym Heroes",
+        "cartas": 132
+      }
+    ],
+    "base5": [
+      {
+        "groupId": 1373,
+        "nome": "Team Rocket",
+        "cartas": 83
+      }
+    ],
+    "base4": [
+      {
+        "groupId": 605,
+        "nome": "Base Set 2",
+        "cartas": 130
+      }
+    ],
+    "base3": [
+      {
+        "groupId": 630,
+        "nome": "Fossil",
+        "cartas": 62
+      }
+    ],
+    "basep": [
+      {
+        "groupId": 1418,
+        "nome": "WoTC Promo",
+        "cartas": 53
+      }
+    ],
+    "base2": [
+      {
+        "groupId": 635,
+        "nome": "Jungle",
+        "cartas": 64
+      }
+    ],
+    "base1": [
+      {
+        "groupId": 604,
+        "nome": "Base Set",
+        "cartas": 101
+      }
+    ],
+    "me6": [
+      {
+        "groupId": 24831,
+        "nome": "ME06: Delta Reign",
+        "cartas": 141
+      }
+    ]
+  },
+  "maiores_valores": [
+    {
+      "colecao": "Dragon Frontiers",
+      "carta": "Charizard ★ δ",
+      "valor_brl": 169138.12
+    },
+    {
+      "colecao": "Skyridge",
+      "carta": "Charizard",
+      "valor_brl": 57825.0
+    },
+    {
+      "colecao": "Holon Phantoms",
+      "carta": "Mewtwo ★",
+      "valor_brl": 53199.0
+    },
+    {
+      "colecao": "Nintendo Black Star Promos",
+      "carta": "Tropical Tidal Wave",
+      "valor_brl": 37586.19
+    },
+    {
+      "colecao": "Delta Species",
+      "carta": "Metagross ★",
+      "valor_brl": 35556.59
+    },
+    {
+      "colecao": "Neo Destiny",
+      "carta": "Shining Charizard",
+      "valor_brl": 27755.94
+    },
+    {
+      "colecao": "Team Rocket Returns",
+      "carta": "Torchic ★",
+      "valor_brl": 26021.25
+    },
+    {
+      "colecao": "Aquapolis",
+      "carta": "Lugia",
+      "valor_brl": 26021.25
+    },
+    {
+      "colecao": "Team Up",
+      "carta": "Latias & Latios-GX",
+      "valor_brl": 23945.68
+    },
+    {
+      "colecao": "30th Celebration",
+      "carta": "Mew",
+      "valor_brl": 23215.23
+    }
+  ],
+  "catalogo_total": 177,
+  "cambio": {
+    "taxa": 5.7825,
+    "data": "2026-12-15",
+    "fonte": "Frankfurter (BCE)",
+    "erros": [
+      "_cotacao_awesomeapi: Falha ao baixar https://economia.awesomeapi.com.br/json/last/USD-BRL: 429 Client Error: Too Many Requests for url: https://economia.awesomeapi.com.br/json/last/USD-BRL"
+    ]
+  },
+  "colecoes": 177,
+  "cartas": 20776,
+  "cartas_com_preco_de_mercado": 20619,
+  "cobertura_percentual": 99.2
+}
