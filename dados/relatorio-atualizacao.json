@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-21T19:52:09+00:00",
+  "gerado_em": "2026-12-28T20:55:58+00:00",
   "colecoes_novas": [],
   "falhas": [],
   "sem_preco_de_mercado": [
@@ -1252,54 +1252,54 @@
   },
   "maiores_valores": [
     {
-      "colecao": "Holon Phantoms",
-      "carta": "Mewtwo ★",
-      "valor_brl": 52214.6
-    },
-    {
       "colecao": "FireRed & LeafGreen",
       "carta": "Gengar ex",
-      "valor_brl": 31215.19
+      "valor_brl": 31227.29
     },
     {
       "colecao": "Team Up",
       "carta": "Latias & Latios-GX",
-      "valor_brl": 27050.8
-    },
-    {
-      "colecao": "Aquapolis",
-      "carta": "Lugia",
-      "valor_brl": 25539.75
+      "valor_brl": 27932.52
     },
     {
       "colecao": "30th Celebration",
       "carta": "Mew",
-      "valor_brl": 22492.97
+      "valor_brl": 22219.34
+    },
+    {
+      "colecao": "Aquapolis",
+      "carta": "Umbreon",
+      "valor_brl": 21859.15
     },
     {
       "colecao": "Plasma Storm",
       "carta": "Lugia-EX",
-      "valor_brl": 17085.47
+      "valor_brl": 17092.09
     },
     {
       "colecao": "Team Rocket Returns",
       "carta": "Rocket's Snorlax ex",
-      "valor_brl": 17026.44
+      "valor_brl": 17033.04
     },
     {
       "colecao": "Skyridge",
       "carta": "Charizard",
-      "valor_brl": 17026.44
+      "valor_brl": 17033.04
+    },
+    {
+      "colecao": "Holon Phantoms",
+      "carta": "Gyarados ★ δ",
+      "valor_brl": 17033.04
+    },
+    {
+      "colecao": "Dragon Frontiers",
+      "carta": "Mew ★ δ",
+      "valor_brl": 17033.04
     },
     {
       "colecao": "Pokémon Rumble",
       "carta": "Lucario",
-      "valor_brl": 17014.07
-    },
-    {
-      "colecao": "Unseen Forces",
-      "carta": "Lugia ex",
-      "valor_brl": 14188.75
+      "valor_brl": 17020.67
     }
   ],
   "possiveis_raridades_erradas": [
@@ -1308,31 +1308,31 @@
       "carta": "me55c-4",
       "nome": "Charizard",
       "raridade": "Rare Holo",
-      "valor_brl": 657.56,
-      "mediana_raridade_brl": 16.31
+      "valor_brl": 764.84,
+      "mediana_raridade_brl": 18.68
     },
     {
       "colecao": "cel25",
       "carta": "cel25-25",
       "nome": "Mew",
       "raridade": "Rare Holo",
-      "valor_brl": 283.38,
-      "mediana_raridade_brl": 10.55
+      "valor_brl": 288.88,
+      "mediana_raridade_brl": 9.79
     },
     {
       "colecao": "sm10",
       "carta": "sm10-158",
       "nome": "Snorlax",
       "raridade": "Rare Holo",
-      "valor_brl": 440.48,
-      "mediana_raridade_brl": 8.01
+      "valor_brl": 443.88,
+      "mediana_raridade_brl": 7.98
     },
     {
       "colecao": "g1",
       "carta": "g1-RC5",
       "nome": "Charizard",
       "raridade": "Uncommon",
-      "valor_brl": 267.15,
+      "valor_brl": 269.58,
       "mediana_raridade_brl": 2.1
     },
     {
@@ -1340,31 +1340,31 @@
       "carta": "xy8-60",
       "nome": "Gengar",
       "raridade": "Rare Holo",
-      "valor_brl": 295.13,
-      "mediana_raridade_brl": 7.83
+      "valor_brl": 303.53,
+      "mediana_raridade_brl": 7.78
     },
     {
       "colecao": "bw11",
       "carta": "bw11-RC7",
       "nome": "Pikachu",
       "raridade": "Uncommon",
-      "valor_brl": 660.06,
-      "mediana_raridade_brl": 6.36
+      "valor_brl": 663.72,
+      "mediana_raridade_brl": 6.3
     },
     {
       "colecao": "bw11",
       "carta": "bw11-RC14",
       "nome": "Eevee",
       "raridade": "Uncommon",
-      "valor_brl": 259.71,
-      "mediana_raridade_brl": 6.36
+      "valor_brl": 260.38,
+      "mediana_raridade_brl": 6.3
     },
     {
       "colecao": "col1",
       "carta": "col1-88",
       "nome": "Grass Energy",
       "raridade": "Common",
-      "valor_brl": 368.91,
+      "valor_brl": 369.05,
       "mediana_raridade_brl": 6.47
     },
     {
@@ -1372,7 +1372,7 @@
       "carta": "col1-89",
       "nome": "Fire Energy",
       "raridade": "Common",
-      "valor_brl": 266.75,
+      "valor_brl": 386.54,
       "mediana_raridade_brl": 6.47
     },
     {
@@ -1380,7 +1380,7 @@
       "carta": "col1-90",
       "nome": "Water Energy",
       "raridade": "Common",
-      "valor_brl": 275.2,
+      "valor_brl": 275.31,
       "mediana_raridade_brl": 6.47
     },
     {
@@ -1388,7 +1388,7 @@
       "carta": "col1-91",
       "nome": "Lightning Energy",
       "raridade": "Common",
-      "valor_brl": 250.29,
+      "valor_brl": 250.39,
       "mediana_raridade_brl": 6.47
     },
     {
@@ -1396,7 +1396,7 @@
       "carta": "col1-92",
       "nome": "Psychic Energy",
       "raridade": "Common",
-      "valor_brl": 624.25,
+      "valor_brl": 624.49,
       "mediana_raridade_brl": 6.47
     },
     {
@@ -1404,7 +1404,7 @@
       "carta": "col1-93",
       "nome": "Fighting Energy",
       "raridade": "Common",
-      "valor_brl": 283.72,
+      "valor_brl": 283.83,
       "mediana_raridade_brl": 6.47
     },
     {
@@ -1412,7 +1412,7 @@
       "carta": "col1-94",
       "nome": "Darkness Energy",
       "raridade": "Common",
-      "valor_brl": 624.31,
+      "valor_brl": 624.55,
       "mediana_raridade_brl": 6.47
     },
     {
@@ -1420,7 +1420,7 @@
       "carta": "col1-95",
       "nome": "Metal Energy",
       "raridade": "Common",
-      "valor_brl": 204.77,
+      "valor_brl": 204.85,
       "mediana_raridade_brl": 6.47
     },
     {
@@ -1428,23 +1428,23 @@
       "carta": "hgss1-121",
       "nome": "Darkness Energy",
       "raridade": "Common",
-      "valor_brl": 360.45,
-      "mediana_raridade_brl": 13.34
+      "valor_brl": 360.59,
+      "mediana_raridade_brl": 13.46
     },
     {
       "colecao": "pl3",
       "carta": "pl3-20",
       "nome": "Charizard G",
       "raridade": "Rare",
-      "valor_brl": 522.77,
-      "mediana_raridade_brl": 19.38
+      "valor_brl": 522.97,
+      "mediana_raridade_brl": 19.39
     },
     {
       "colecao": "pl3",
       "carta": "pl3-56",
       "nome": "Dragonite FB",
       "raridade": "Uncommon",
-      "valor_brl": 204.83,
+      "valor_brl": 212.69,
       "mediana_raridade_brl": 4.26
     },
     {
@@ -1452,119 +1452,127 @@
       "carta": "pl2-40",
       "nome": "Gengar GL",
       "raridade": "Uncommon",
-      "valor_brl": 221.74,
-      "mediana_raridade_brl": 3.24
+      "valor_brl": 223.3,
+      "mediana_raridade_brl": 3.35
     },
     {
       "colecao": "dp7",
       "carta": "dp7-18",
       "nome": "Gengar",
       "raridade": "Rare",
-      "valor_brl": 407.16,
-      "mediana_raridade_brl": 12.6
+      "valor_brl": 414.42,
+      "mediana_raridade_brl": 12.61
     },
     {
       "colecao": "dp1",
       "carta": "dp1-27",
       "nome": "Gengar",
       "raridade": "Rare",
-      "valor_brl": 504.38,
-      "mediana_raridade_brl": 14.81
+      "valor_brl": 504.58,
+      "mediana_raridade_brl": 14.82
     },
     {
       "colecao": "ex16",
       "carta": "ex16-6",
       "nome": "Charizard",
       "raridade": "Rare Holo",
-      "valor_brl": 2553.98,
-      "mediana_raridade_brl": 87.29
+      "valor_brl": 2554.96,
+      "mediana_raridade_brl": 87.89
     },
     {
       "colecao": "ex14",
       "carta": "ex14-4",
       "nome": "Charizard δ",
       "raridade": "Rare Holo",
-      "valor_brl": 5332.13,
-      "mediana_raridade_brl": 150.06
+      "valor_brl": 5334.2,
+      "mediana_raridade_brl": 150.63
+    },
+    {
+      "colecao": "ex13",
+      "carta": "ex13-26",
+      "nome": "Rayquaza δ",
+      "raridade": "Rare",
+      "valor_brl": 760.53,
+      "mediana_raridade_brl": 28.82
     },
     {
       "colecao": "ex11",
       "carta": "ex11-35",
       "nome": "Ditto",
       "raridade": "Uncommon",
-      "valor_brl": 423.51,
-      "mediana_raridade_brl": 15.44
+      "valor_brl": 423.44,
+      "mediana_raridade_brl": 15.56
     },
     {
       "colecao": "ex11",
       "carta": "ex11-36",
       "nome": "Ditto",
       "raridade": "Uncommon",
-      "valor_brl": 900.47,
-      "mediana_raridade_brl": 15.44
+      "valor_brl": 911.9,
+      "mediana_raridade_brl": 15.56
     },
     {
       "colecao": "ex11",
       "carta": "ex11-37",
       "nome": "Ditto",
       "raridade": "Uncommon",
-      "valor_brl": 426.74,
-      "mediana_raridade_brl": 15.44
+      "valor_brl": 431.11,
+      "mediana_raridade_brl": 15.56
     },
     {
       "colecao": "ex11",
       "carta": "ex11-39",
       "nome": "Ditto",
       "raridade": "Uncommon",
-      "valor_brl": 669.99,
-      "mediana_raridade_brl": 15.44
+      "valor_brl": 674.51,
+      "mediana_raridade_brl": 15.56
     },
     {
       "colecao": "ex11",
       "carta": "ex11-40",
       "nome": "Ditto",
       "raridade": "Uncommon",
-      "valor_brl": 487.18,
-      "mediana_raridade_brl": 15.44
+      "valor_brl": 491.18,
+      "mediana_raridade_brl": 15.56
     },
     {
       "colecao": "ex11",
       "carta": "ex11-61",
       "nome": "Ditto",
       "raridade": "Common",
-      "valor_brl": 303.75,
-      "mediana_raridade_brl": 10.21
+      "valor_brl": 302.68,
+      "mediana_raridade_brl": 10.28
     },
     {
       "colecao": "ex11",
       "carta": "ex11-63",
       "nome": "Ditto",
       "raridade": "Common",
-      "valor_brl": 454.27,
-      "mediana_raridade_brl": 10.21
+      "valor_brl": 456.66,
+      "mediana_raridade_brl": 10.28
     },
     {
       "colecao": "ex11",
       "carta": "ex11-64",
       "nome": "Ditto",
       "raridade": "Common",
-      "valor_brl": 376.74,
-      "mediana_raridade_brl": 10.21
+      "valor_brl": 376.89,
+      "mediana_raridade_brl": 10.28
     },
     {
       "colecao": "ex6",
       "carta": "ex6-83",
       "nome": "Squirtle",
       "raridade": "Common",
-      "valor_brl": 302.05,
-      "mediana_raridade_brl": 5.67
+      "valor_brl": 317.89,
+      "mediana_raridade_brl": 5.88
     },
     {
       "colecao": "ex5",
       "carta": "ex5-69",
       "nome": "Plusle",
       "raridade": "Common",
-      "valor_brl": 234.8,
+      "valor_brl": 234.89,
       "mediana_raridade_brl": 3.52
     },
     {
@@ -1572,7 +1580,7 @@
       "carta": "ex4-43",
       "nome": "Pikachu",
       "raridade": "Common",
-      "valor_brl": 202.67,
+      "valor_brl": 202.75,
       "mediana_raridade_brl": 6.7
     },
     {
@@ -1580,14 +1588,14 @@
       "carta": "ex4-46",
       "nome": "Squirtle",
       "raridade": "Common",
-      "valor_brl": 236.27,
+      "valor_brl": 236.99,
       "mediana_raridade_brl": 6.7
     }
   ],
   "catalogo_total": 177,
   "cambio": {
-    "taxa": 5.6755,
-    "data": "2026-12-21",
+    "taxa": 5.6777,
+    "data": "2026-12-28",
     "fonte": "Frankfurter (BCE)",
     "erros": [
       "_cotacao_awesomeapi: Falha ao baixar https://economia.awesomeapi.com.br/json/last/USD-BRL: 429 Client Error: Too Many Requests for url: https://economia.awesomeapi.com.br/json/last/USD-BRL"
@@ -1595,6 +1603,6 @@
   },
   "colecoes": 177,
   "cartas": 20776,
-  "cartas_com_preco_de_mercado": 20609,
+  "cartas_com_preco_de_mercado": 20607,
   "cobertura_percentual": 99.2
 }
